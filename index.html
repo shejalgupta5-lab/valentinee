@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Divyanshu Singh, Be My Valentine?</title>
+
+<style>
+  body {
+    margin: 0;
+    overflow: hidden;
+    background: black;
+    font-family: 'Courier New', monospace;
+    color: white;
+  }
+
+  canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 0;
+  }
+
+  audio {
+    display: none;
+  }
+
+  .terminal {
+    position: fixed;
+    inset: 0;
+    background: black;
+    color: #00ffcc;
+    padding: 40px;
+    font-size: 16px;
+    z-index: 5;
+  }
+
+  .card {
+    position: relative;
+    z-index: 2;
+    background: rgba(0, 0, 0, 0.88);
+    padding: 35px;
+    border-radius: 18px;
+    max-width: 480px;
+    text-align: center;
+    box-shadow: 0 0 40px rgba(255, 77, 109, 0.5);
+    margin: auto;
+    top: 50%;
+    transform: translateY(-50%);
+    display: none;
+  }
+
+  h1 { color: #ff4d6d; }
+
+  .code {
+    background: #000;
+    color: #00ffcc;
+    padding: 18px;
+    border-radius: 12px;
+    text-align: left;
+    font-size: 14px;
+    margin: 20px 0;
+  }
+
+  button {
+    padding: 14px 30px;
+    font-size: 16px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    margin: 12px;
+    font-family: inherit;
+  }
+
+  #yes {
+    background: linear-gradient(135deg, #ff4d6d, #ff758f);
+    color: white;
+  }
+
+  #no {
+    background: #333;
+    color: #777;
+    position: fixed;
+    pointer-events: none;
+    opacity: 0.25;
+  }
+
+  .final {
+    display: none;
+    margin-top: 25px;
+    font-size: 20px;
+    color: #ffb3c1;
+    line-height: 1.6;
+  }
+
+  .love {
+    margin-top: 15px;
+    font-size: 22px;
+    color: #ff4d6d;
+    font-weight: bold;
+  }
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_3c9c0a5c3f.mp3" type="audio/mpeg">
+</audio>
+
+<div class="terminal" id="terminal"></div>
+<canvas id="matrix"></canvas>
+
+<div class="card" id="card">
+  <h1>Divyanshu Singh 💻❤️</h1>
+
+  <div class="code">
+<pre>
+const soulmate = "Shejal Gupta";
+let valentine = "Divyansh";
+
+while (valentine !== "Mine") {
+  love++;
+  destiny.align();
+}
+
+if (valentine === "Mine") {
+  happiness = Infinity;
+  future.commit(soulmate);
+}
+</pre>
+  </div>
+
+  <p>
+    Will you be my Valentine and  
+    pair-program life with me forever? 🥺💖
+  </p>
+
+  <button id="yes" onclick="acceptValentine()">Yes, obviously 💘</button>
+  <button id="no">No ❌</button>
+
+  <div class="final" id="finalMessage">
+    🎉 <strong>COMMIT SUCCESSFUL</strong> 🎉  
+    <br><br>
+    You are officially my Valentine 💖  
+    <br>
+    <strong>// Soulmate: Shejal Gupta</strong>
+
+    <div class="love">
+      I love you, Divyansh ❤️
+    </div>
+  </div>
+</div>
+
+<script>
+const terminal = document.getElementById("terminal");
+const lines = [
+  "Initializing love.exe…",
+  "Loading soulmate: Shejal Gupta ❤️",
+  "Compiling feelings…",
+  "Removing fear of commitment…",
+  "Error 403: No option forbidden",
+  "Launching Valentine Protocol 💖"
+];
+
+let i = 0;
+function typeLine() {
+  if (i < lines.length) {
+    terminal.innerHTML += lines[i] + "<br>";
+    i++;
+    setTimeout(typeLine, 700);
+  } else {
+    setTimeout(() => {
+      terminal.style.display = "none";
+      document.getElementById("card").style.display = "block";
+    }, 1200);
+  }
+}
+typeLine();
+
+const canvas = document.getElementById("matrix");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const letters = "01{}[]()<>=+-/*LOVE❤️";
+const fontSize = 16;
+const columns = canvas.width / fontSize;
+const drops = Array.from({ length: columns }).map(() => Math.random() * canvas.height);
+
+function draw() {
+  ctx.fillStyle = "rgba(0,0,0,0.05)";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.font = fontSize + "px monospace";
+  ctx.fillStyle = "#00ffcc";
+
+  drops.forEach((y, i) => {
+    const text = letters[Math.floor(Math.random()*letters.length)];
+    ctx.fillText(text, i*fontSize, y*fontSize);
+    drops[i] = y*fontSize > canvas.height && Math.random()>0.975 ? 0 : y+1;
+  });
+}
+setInterval(draw, 33);
+
+function acceptValentine() {
+  document.getElementById("finalMessage").style.display = "block";
+}
+
+const noBtn = document.getElementById("no");
+setInterval(() => {
+  noBtn.style.left = Math.random()*window.innerWidth + "px";
+  noBtn.style.top = Math.random()*window.innerHeight + "px";
+}, 120);
+</script>
+
+</body>
+</html>
